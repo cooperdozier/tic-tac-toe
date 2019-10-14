@@ -17,11 +17,10 @@
     "b1 b2 b3"
     "c1 c2 c3";
 }
-/*
+
 #game-grid {
     grid-area: game-grid;
 }
-*/
 
 h1,nav,div,h2 {
     padding: 5px;
