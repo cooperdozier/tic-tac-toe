@@ -1,0 +1,70 @@
+.main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    /*grid-template-rows: 1fr 1fr;*/
+    grid-template-areas:
+    "top-left turn-counter top-right"
+    " . game-grid . ";
+}
+
+
+.game-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    grid-template-areas:
+    "a1 a2 a3"
+    "b1 b2 b3"
+    "c1 c2 c3";
+}
+/*
+#game-grid {
+    grid-area: game-grid;
+}
+*/
+
+h1,nav,div,h2 {
+    padding: 5px;
+    margin: 5px;
+    background-color: chartreuse;
+    border: 2px solid gold;
+}
+
+/* comprehensive empty selectors: 
+
+ids:
+#x-player-name
+#o-player-name
+#top-right
+#top-left
+
+classes:
+.main-grid
+.game-grid
+.turn-win-indicator
+
+tags:
+header 
+main 
+footer 
+nav 
+h1 
+h2 
+p 
+a 
+div {probably do not use}
+figure 
+img 
+form 
+input
+
+game ids:
+#a1 #a2 #a3
+#b1 #b2 #b3
+#c1 #c2 #c3
+
+game classes:
+.ex
+.oh
+.empty
+*/
