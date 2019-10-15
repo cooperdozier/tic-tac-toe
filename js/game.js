@@ -1,5 +1,9 @@
 // gameArray ::: board state
-// 
+// separate from page state
+// X adds 1 to gameArray. O adds 10 to gameArray.
+// A sum of 3 or 30 across, down or diagonal is a win
+//      evaluated in checkWinnerB() below as gA(y,z) shorthand
+//      used by clickBox() on line 44-46
 
 let gameArray = [
     [0,0,0],
@@ -7,7 +11,8 @@ let gameArray = [
     [0,0,0]
 ];
 
-// gameArray access function
+// shorthand function to read gameArray. y is column, z is row.
+//      used by checkWinnerB() on lines 122-164
 function gA(y,z) {
     return gameArray[y][z];
 }
@@ -184,7 +189,7 @@ for (let i=0; i <= squares.length - 1; i++) {
 }
 
 
-//console.log(squares)
+// console.log(squares)
 
 // - loop over the squares node list
 // - add click event listener to each square
