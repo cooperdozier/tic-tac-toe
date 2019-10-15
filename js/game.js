@@ -185,7 +185,7 @@ for (let i=0; i <= squares.length - 1; i++) {
         playCount ++;
         checkWinnerB();
         document.querySelector('#turn-counter').innerText = `Number of Moves is ${playCount}`;
-    });
+    }, { once: true });
 }
 
 
