@@ -1,3 +1,27 @@
+// //win  conditions
+// let winA = gameArray[0].toString();
+// let winB = gameArray[1].toString();
+// let winC = gameArray[2].toString();
+
+// // .flat x=1 o=10
+
+// let winD = (gameArray[0][0] + gameArray[0][1] + gameArray[0][2]);
+// let winE = gameArray[0].toString();
+// let winF = gameArray[0].toString();
+// let winG = gameArray[0].toString();
+// let winH = gameArray[0].toString();
+
+
+
+
+// function checkWinCondition(currentArray) {
+//     if () {
+//         console.log('win');
+//     }
+// }
+// checkWinCondition(gameArray);
+
+
 // gameArray ::: 0=blank 1=x 2=o
 let gameArray = [
     [0,0,0],
