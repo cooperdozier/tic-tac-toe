@@ -1,3 +1,56 @@
+
+
+
+// function afterMoveClick() {
+
+//     if (currentPlayer === 0) {
+//         currentPlayer = 1;
+//     } else {
+//         currentPlayer = 0;
+//     }
+
+//     checkWinner();
+// }
+
+
+// event listeners per div?
+// doesnt exist yet
+// function clickCapture(divIdEvent) {}
+
+
+
+
+// test line
+// console.log('line 49');
+
+
+function checkWinner(lastPlayer) {
+    if ( (row1 || row2 || row3 || column1 || column2 || column3 || diag1 || diag2) === (3 || 30) ) {
+        console.log('winner');
+        lastPlayer.isWinner = true;
+        return;
+    } else if (playCount >= 9) {
+        draw = true;
+        console.log('loser');
+        return;
+    } else {
+        return;
+    }
+}
+
+// function cW2() {
+//     if ( (row1 || row2 || row3 || column1 || column2 || column3 || diag1 || diag2) === (3 || 30) ) {
+//         console.log('winner');
+//         return;
+//     } else if (playCount >= 9) {
+//         draw = true;
+//         return;
+//     } else {
+//         return;
+//     }
+// }
+
+
 // //win  conditions
 // let winA = gameArray[0].toString();
 // let winB = gameArray[1].toString();

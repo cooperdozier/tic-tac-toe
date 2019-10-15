@@ -10,7 +10,7 @@ function gA(y,z) {
     return gameArray[y][z];
 }
 
-let currentPlayer = 0;
+let currentPlayer = 1;
 
 let draw = false;
 //let currentPlayer = 'test current player';
@@ -46,10 +46,6 @@ let players = [
 
 // playToken ::: what gets put in gameArray
 let playToken = players[currentPlayer].mySideToken;
-
-
-// not sure
-// let boxPlayed = 'boxPlayed test'
 
 // takes input from clickStow() and sets token to game array
 function clickBox(xVal,yVal,token) {
@@ -102,6 +98,8 @@ function clickStow(divId) {
     }
 }
 
+
+
 // if x is played then assign playToken 1
 // if 0 is played then assign playToken 10
 // playCount ++
@@ -112,64 +110,74 @@ function clickStow(divId) {
 // 3 = x wins ::: 30 = o wins
 // if playCount = 9 then draw
 
-let row1 = gA(0,0) + gA(0,1) + gA(0,2);
-let row2 = gA(1,0) + gA(1,1) + gA(1,2);
-let row3 = gA(2,0) + gA(2,1) + gA(2,2);
-let column1 = gA(0,0) + gA(1,0) + gA(2,0);
-let column2 = gA(1,0) + gA(1,1) + gA(1,2);
-let column3 = gA(2,0) + gA(2,1) + gA(2,2);
-let diag1 = gA(0,0) + gA(1,1) + gA(2,2);
-let diag2 = gA(0,2) + gA(1,1) + gA(2,0);
+let row1 = 0;
+let row2 = 0;
+let row3 = 0;
+let column1 = 0;
+let column2 = 0;
+let column3 = 0;
+let diag1 = 0;
+let diag2 = 0;
 let playCount = 0;
 
-function checkWinner(lastPlayer) {
-    if ( (row1 || row2 || row3 || column1 || column2 || column3 || diag1 || diag2) === (3 || 30) ) {
-        lastPlayer.isWinner = true;
-        return;
-    } else if (playCount >= 9) {
-        draw = true;
-        return;
-    } else {
-        return;
+function checkWinnerB() {
+    // let xWins = 3;
+    // let oWins = 30;
+    row1 = gA(0,0) + gA(0,1) + gA(0,2);
+    row2 = gA(1,0) + gA(1,1) + gA(1,2);
+    row3 = gA(2,0) + gA(2,1) + gA(2,2);
+    column1 = gA(0,0) + gA(1,0) + gA(2,0);
+    column2 = gA(0,1) + gA(1,1) + gA(2,1);
+    column3 = gA(0,2) + gA(1,2) + gA(2,2);
+    diag1 = gA(0,0) + gA(1,1) + gA(2,2);
+    diag2 = gA(0,2) + gA(1,1) + gA(2,0);
+
+    switch (true) {
+        case (row1 === 30):
+        case (row2 === 30):
+        case (row3 === 30):
+        case (column1 === 30):
+        case (column2 === 30):
+        case (column3 === 30):
+        case (diag1 === 30):
+        case (diag2 === 30):
+            console.log('winner');
+            break;
+        case (row1 === 3):
+        case (row2 === 3):
+        case (row3 === 3):
+        case (column1 === 3):
+        case (column2 === 3):
+        case (column3 === 3):
+        case (diag1 === 3):
+        case (diag2 === 3):
+            console.log('winner');
+            break;
+        case (playCount = 9):
+            console.log('draw');
+            break;
     }
+
 }
-
-
-function catchAndDoMove() {
-    // catch event
-    // if x's turn set playToken = x
-    // if o's turn set playToken = o
-    // call clickStow
-    clickStow()
-    // set currentPlayer to other player
-    if (currentPlayer === 0) {
-        currentPlayer = 1;
-    } else {
-        currentPlayer = 0;
-    }
-
-    checkWinner();
-}
-
-
-// event listeners per div?
-// doesnt exist yet
-// function clickCapture(divIdEvent) {}
-
-// test line
- clickStow(document.querySelector('#a1'));
-
-
-// test line
-// console.log('line 49');
 
 const squares = document.querySelectorAll('#game-grid > div');
-
-for (let i=0; i <= squares.length; i++) {
+// squares[0].addEventListener('click', function() {
+//     clickStow(this);
+// });
+for (let i=0; i <= squares.length - 1; i++) {
     squares[i].addEventListener('click', function() {
-        clickStow(this.id);
+        clickStow(this);
+
+        if (currentPlayer === 0) {
+            currentPlayer = 1;
+        } else {
+            currentPlayer = 0;
+        }
+        playCount ++;
+        checkWinnerB();
     });
 }
+
 
 console.log(squares)
 
