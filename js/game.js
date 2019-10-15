@@ -1,4 +1,6 @@
 // gameArray ::: board state
+// 
+
 let gameArray = [
     [0,0,0],
     [0,0,0],
@@ -13,20 +15,7 @@ function gA(y,z) {
 let currentPlayer = 1;
 
 let draw = false;
-//let currentPlayer = 'test current player';
-// let player1 = {
-//     playerName: 'player1',
-//     isMyTurn: true,
-//     mySideToken: ['x',1],
-//     isWinner: false,
-// }
 
-// let player2 = {
-//     playerName: 'player2',
-//     isMyTurn: false,
-//     mySideToken: ['o',10],
-//     isWinner: false;
-// }
 
 let players = [
 {
@@ -51,6 +40,9 @@ let playToken = players[currentPlayer].mySideToken;
 function clickBox(xVal,yVal,token) {
     gameArray[xVal][yVal] = token;
 }
+
+// A play by X sets a 1 to the array, and separately an X to the page.
+// A play by O sets a 10 to gameArray, and separately an O to the page.
 
 // calls clickBox() on gameArray index that corresponds to divId
 function clickStow(divId) {
@@ -118,11 +110,10 @@ let column2 = 0;
 let column3 = 0;
 let diag1 = 0;
 let diag2 = 0;
+
 let playCount = 0;
 
 function checkWinnerB() {
-    // let xWins = 3;
-    // let oWins = 30;
     row1 = gA(0,0) + gA(0,1) + gA(0,2);
     row2 = gA(1,0) + gA(1,1) + gA(1,2);
     row3 = gA(2,0) + gA(2,1) + gA(2,2);
@@ -141,7 +132,9 @@ function checkWinnerB() {
         case (column3 === 30):
         case (diag1 === 30):
         case (diag2 === 30):
-            console.log('winner');
+            document.querySelector('#o-win-turn').innerText = 'O Wins!'
+            document.querySelector('#x-win-turn').innerText = 'X Loses'
+            console.log('winner is o');
             break;
         case (row1 === 3):
         case (row2 === 3):
@@ -151,37 +144,51 @@ function checkWinnerB() {
         case (column3 === 3):
         case (diag1 === 3):
         case (diag2 === 3):
-            console.log('winner');
+            document.querySelector('#x-win-turn').innerText = 'X Wins!'
+            document.querySelector('#o-win-turn').innerText = 'O Loses'
+            console.log('winner is x');
             break;
-        case (playCount = 9):
+        case (playCount === 9):
             console.log('draw');
+            document.querySelector('#x-win-turn').innerText = 'Draw. There are no winners here.'
+            document.querySelector('#o-win-turn').innerText = 'Draw. There are no winners here.'
             break;
     }
 
 }
 
+let turnToken = ['Your Turn','Not Your Turn'];
+
+
+
 const squares = document.querySelectorAll('#game-grid > div');
-// squares[0].addEventListener('click', function() {
-//     clickStow(this);
-// });
+
 for (let i=0; i <= squares.length - 1; i++) {
     squares[i].addEventListener('click', function() {
         clickStow(this);
 
         if (currentPlayer === 0) {
             currentPlayer = 1;
+            document.querySelector('#o-win-turn').innerText = turnToken[0];
+            document.querySelector('#x-win-turn').innerText = turnToken[1]
         } else {
             currentPlayer = 0;
+            document.querySelector('#o-win-turn').innerText = turnToken[1];
+            document.querySelector('#x-win-turn').innerText = turnToken[0]
         }
+        playToken = players[currentPlayer].mySideToken;
         playCount ++;
         checkWinnerB();
+        document.querySelector('#turn-counter').innerText = `Number of Moves is ${playCount}`;
     });
 }
 
 
-console.log(squares)
+//console.log(squares)
 
 // - loop over the squares node list
 // - add click event listener to each square
 // - get the id of the square you clicked on (this.id)
 // - Based on 0 or 1, add the move to your game Array
+
+// 
