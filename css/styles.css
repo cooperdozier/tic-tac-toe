@@ -8,14 +8,19 @@ header, main, footer {
     text-align: center;
 }
 
+header {
+    display: flex;
+    justify-content: space-around;
+}
+
+
 
 .main-grid {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     /*grid-template-rows: 1fr 1fr;*/
     grid-template-areas:
-    "top-left turn-counter top-right"
-    " . game-grid . ";
+    "top-left game-grid top-right";
 }
 
 
@@ -92,11 +97,16 @@ a:hover {
 
 .game-grid > div {
     cursor: crosshair;
-    width: 130px;
-    height: 130px;
-    font-size: 2em;
+    width: 110px;
+    height: 110px;
+    font-size: 1.5em;
     text-align: center;
-    line-height: 130px;
+    line-height: 110px;
+}
+
+.turn-win-indicator,#turn-counter,a {
+    font-size: 130%;
+    font-weight: 600;
 }
 
 

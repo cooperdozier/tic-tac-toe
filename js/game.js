@@ -41,10 +41,11 @@ let players = [
 }
 ]
 
+// set game tokens chosen by users
 players[0].mySideToken[0] = sessionStorage.getItem("xPlayerToken");
-players[1].mySideToken[0] = sessionStorage.getItem("oPlayerToken")
+players[1].mySideToken[0] = sessionStorage.getItem("oPlayerToken");
 
-// playToken ::: what gets put in gameArray
+// playToken ::: what gets put in gameArray and game board on screen 
 let playToken = players[currentPlayer].mySideToken;
 
 // takes input from clickStow() and sets token to game array
@@ -203,3 +204,61 @@ for (let i=0; i <= squares.length - 1; i++) {
 // - Based on 0 or 1, add the move to your game Array
 
 // 
+
+
+// set all variables and session storage to initial values
+function resetAll() {
+    sessionStorage.setItem("xPlayerName", "Player X");
+    sessionStorage.setItem("oPlayerName", "Player O");
+    sessionStorage.setItem("xPlayerToken", "X");
+    sessionStorage.setItem("oPlayerToken", "O");
+ 
+    let turnToken = ['Your Turn','Not Your Turn'];
+ 
+    //const squares = document.querySelectorAll('#game-grid > div');
+ 
+    let row1 = 0;
+    let row2 = 0;
+    let row3 = 0;
+    let column1 = 0;
+    let column2 = 0;
+    let column3 = 0;
+    let diag1 = 0;
+    let diag2 = 0;
+
+    let playCount = 0;
+
+    let currentPlayer = 1;
+
+    let draw = false;
+
+    let players = [
+    {
+        playerName: 'player1',
+        isMyTurn: true,
+        mySideToken: ['x',1],
+        isWinner: false,
+
+    },
+    {
+        playerName: 'player2',
+        isMyTurn: false,
+        mySideToken: ['o',10],
+        isWinner: false,
+    }
+    ]
+
+    let playToken = players[currentPlayer].mySideToken;
+
+    let gameArray = [
+        [0,0,0],
+        [0,0,0],
+        [0,0,0]
+    ];
+}
+
+// No errors with resetAll()
+// resetAll();
+// call resetAll() at the beginning to set all variables
+// playToken has to be set after players; don't think the rest are sensitive to order
+// create a reset button to call resetAll() also

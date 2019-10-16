@@ -1,7 +1,7 @@
-let xPlayerName = "Default XPlayer";
-let oPlayerName = "Default OPlayer";
-let xPlayerToken = "IIII"
-let oPlayerToken = "WWWW"
+let xPlayerName = "Player X";
+let oPlayerName = "Player O";
+let xPlayerToken = "X"
+let oPlayerToken = "O"
 
 let firstMoveMethod = "random";
 let lastLoser = "testLastLoserX";
