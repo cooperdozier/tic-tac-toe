@@ -1,3 +1,14 @@
+body {
+    background-image: url(../images/scaffold.png), url(../images/sphere-mirror.jpg);
+}
+
+header, main, footer {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+
 .main-grid {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
@@ -22,11 +33,44 @@
     grid-area: game-grid;
 }
 
-h1,nav,div,h2 {
+h1,nav,div,h2,a,p {
     padding: 5px;
     margin: 5px;
-    background-color: chartreuse;
-    border: 2px solid gold;
+    /* background-color: chartreuse; */
+    background-color: rgba(200,215,244,0.3);
+    border: 3px solid rgba(60,30,50,0.7);
+    border-radius: 7px;
+}
+
+/* ../index.html styles */
+.flex-spread {
+    display: flex;
+    justify-content: space-around;
+}
+
+h1,h2 {
+    font-family: "Courier New", Courier, Serif;
+    color: #112233;
+    font-size:x-large;
+    font-weight: bold;
+}
+
+p,a,div {
+    font-family: 'Anonymous Pro', monospace;
+    color: #050709;
+    text-decoration: none;
+}
+    
+.main-grid,footer,header {
+    background-color: hsla(200,100%,15%,0.6);
+    padding: 0.5em;
+    border: 2px solid #442222;
+    margin: 3px auto;
+}
+
+a:hover {
+    background: #f1def3;
+    border: 2px solid darkblue;
 }
 
 /* comprehensive empty selectors: 
@@ -62,8 +106,4 @@ game ids:
 #b1 #b2 #b3
 #c1 #c2 #c3
 
-game classes:
-.ex
-.oh
-.empty
 */
