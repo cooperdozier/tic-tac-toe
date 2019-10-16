@@ -42,7 +42,7 @@ header {
     font-family: 'Audiowide', cursive;
 }
 
-h1,nav,div,h2,a,p,label,input,span {
+h1,nav,div,h2,a,p,label,input,span,h3,button {
     padding: 5px;
     margin: 5px;
     background-color: rgba(200,215,244,0.3);
@@ -62,10 +62,9 @@ label,input,span,a {
 }
 /* end index.html specific block */
 
-h1,h2 {
+h1,h2,h3,button {
     font-family: "Courier New", Courier, Serif;
     color: #112233;
-    font-size:x-large;
     font-weight: bold;
 }
 
@@ -107,6 +106,14 @@ a:hover {
 .turn-win-indicator,#turn-counter,a {
     font-size: 130%;
     font-weight: 600;
+}
+
+h1 {
+    font-size: 187%;
+}
+
+h2,button {
+    font-size: 133%;
 }
 
 
