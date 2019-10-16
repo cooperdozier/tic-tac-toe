@@ -33,13 +33,17 @@ header, main, footer {
     grid-area: game-grid;
 }
 
-h1,nav,div,h2,a,p {
+h1,nav,div,h2,a,p,label,input,span {
     padding: 5px;
     margin: 5px;
-    /* background-color: chartreuse; */
     background-color: rgba(200,215,244,0.3);
     border: 3px solid rgba(60,30,50,0.7);
     border-radius: 7px;
+}
+
+label,input,span,a {
+    display: inline-block;
+    margin: 10px 10px;
 }
 
 /* ../index.html styles */
@@ -47,6 +51,7 @@ h1,nav,div,h2,a,p {
     display: flex;
     justify-content: space-around;
 }
+/* end index.html specific block */
 
 h1,h2 {
     font-family: "Courier New", Courier, Serif;
@@ -55,13 +60,15 @@ h1,h2 {
     font-weight: bold;
 }
 
-p,a,div {
+p,a,div,label,input,span {
     font-family: 'Anonymous Pro', monospace;
     color: #050709;
     text-decoration: none;
+    font-size: 100%;
 }
-    
-.main-grid,footer,header {
+ 
+/* large blue blocks with sharp corners */
+footer,header,main {
     background-color: hsla(200,100%,15%,0.6);
     padding: 0.5em;
     border: 2px solid #442222;
@@ -72,6 +79,11 @@ a:hover {
     background: #f1def3;
     border: 2px solid darkblue;
 }
+
+.game-grid > div {
+    cursor: crosshair;
+}
+
 
 /* comprehensive empty selectors: 
 
