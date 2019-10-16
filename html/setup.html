@@ -24,18 +24,30 @@
 </header>
 
 <main>
-	<form>
+	<form id="game-setup">
 		<label for="x-player">Player X Name</label>
-		<input name="x-player" type="text">
+		<input id="x-player" name="x-player" type="text" placeholder="X Max 35 Char" maxlength="35">
+
 		<label for="o-player">Player O name</label>
-		<input name="o-player" type="text">
+		<input id="o-player" name="o-player" type="text" placeholder="O Max 35 Char" maxlength="35">
+
 		<br>
+
+		<label for="x-token">Player X Token:</label>
+		<input id="x-token" name="x-token" type="text" placeholder="X Token Max 4 Char" maxlength="4">
+
+		<label for="o-token">Player O Token:</label>
+		<input id="o-token" name="o-token" type="text" placeholder="O Token Max 4 Char" maxlength="4">
+
+		<br>
+
 		<label for="first-player">Who plays first?</label>
-		<span>:::::>>></span>
+		<span>===>>></span>
 		<span>Random</span>
 		<input type="radio" name="first-player" value="random" checked>
 		<span>Last Loser</span>
 		<input type="radio" name="first-player" value="last-loser">
+
 		<input type="submit" name="submit-button" value="Save">
 	</form>
 </main>		

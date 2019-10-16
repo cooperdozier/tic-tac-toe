@@ -33,6 +33,10 @@ header, main, footer {
     grid-area: game-grid;
 }
 
+.game-grid > div {
+    font-family: 'Audiowide', cursive;
+}
+
 h1,nav,div,h2,a,p,label,input,span {
     padding: 5px;
     margin: 5px;
@@ -67,6 +71,12 @@ p,a,div,label,input,span {
     font-size: 100%;
 }
  
+/* unofficial selector for form hint placeholders 
+not using vendor specific versions here */
+::placeholder {
+    color: lavender;
+}
+
 /* large blue blocks with sharp corners */
 footer,header,main {
     background-color: hsla(200,100%,15%,0.6);
@@ -82,6 +92,11 @@ a:hover {
 
 .game-grid > div {
     cursor: crosshair;
+    width: 130px;
+    height: 130px;
+    font-size: 2em;
+    text-align: center;
+    line-height: 130px;
 }
 
 

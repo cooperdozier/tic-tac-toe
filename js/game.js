@@ -1,3 +1,6 @@
+document.querySelector("#x-player-name").innerText = sessionStorage.getItem("xPlayerName");
+document.querySelector("#o-player-name").innerText = sessionStorage.getItem("oPlayerName");
+
 // gameArray ::: board state
 // separate from page state
 // X adds 1 to gameArray. O adds 10 to gameArray.
@@ -37,6 +40,9 @@ let players = [
     isWinner: false,
 }
 ]
+
+players[0].mySideToken[0] = sessionStorage.getItem("xPlayerToken");
+players[1].mySideToken[0] = sessionStorage.getItem("oPlayerToken")
 
 // playToken ::: what gets put in gameArray
 let playToken = players[currentPlayer].mySideToken;
