@@ -1,6 +1,15 @@
-// get & show player names as set on game setup page
-document.querySelector("#x-player-name").innerText = sessionStorage.getItem("xPlayerName");
-document.querySelector("#o-player-name").innerText = sessionStorage.getItem("oPlayerName");
+// set player names to defaults if sessionStorage is empty 
+//get & show player names as set on game setup page
+if (!(sessionStorage.getItem("xPlayerName"))) {
+    document.querySelector("#x-player-name").innerText = 'Player X'; 
+} else {
+    document.querySelector("#x-player-name").innerText = sessionStorage.getItem("xPlayerName");
+}
+if (!sessionStorage.getItem("oPlayerName")) {
+    document.querySelector("#o-player-name").innerText = 'Player O';
+} else {
+    document.querySelector("#o-player-name").innerText = sessionStorage.getItem("oPlayerName");
+}
 
 // gameArray ::: board state
 // separate from page state
@@ -28,13 +37,13 @@ let currentPlayer = 1;
 
 let players = [
 {
-    mySideToken: ['x',1],
+    mySideToken: ['X',1],
     score: 0,
     lostLastGame: false,
     myMove: true
 },
 {
-    mySideToken: ['o',10],
+    mySideToken: ['O',10],
     score: 0,
     lostLastGame: false,
     myMove: false
@@ -42,8 +51,12 @@ let players = [
 ]
 
 // set game tokens chosen by users
+if (sessionStorage.getItem("xPlayerName")) {
 players[0].mySideToken[0] = sessionStorage.getItem("xPlayerToken");
+}
+if (sessionStorage.getItem("oPlayerToken")) {
 players[1].mySideToken[0] = sessionStorage.getItem("oPlayerToken");
+}
 
 // playToken ::: what gets put in gameArray and game board on screen 
 let playToken = players[currentPlayer].mySideToken;
