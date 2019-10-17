@@ -151,6 +151,8 @@ let diag2 = 0;
 // game is changed, but presently is
 let playCount = 0;
 
+let gameWon = false;
+
 
 
 // check each win condition and for draw
@@ -174,8 +176,9 @@ function checkWinnerB() {
         case (column3 === 30):
         case (diag1 === 30):
         case (diag2 === 30):
-            document.querySelector('#o-win-turn').innerText = 'O Wins!'
-            document.querySelector('#x-win-turn').innerText = 'X Loses'
+            document.querySelector('#o-win-turn').innerText = 'O Wins!';
+            document.querySelector('#x-win-turn').innerText = 'X Loses';
+            gameWon = true;
             // Unnecessary until firstMoveMethod is implemented
             // sessionStorage.setItem('loser',document.querySelector("#x-player-name").innerText);
             break;
@@ -187,8 +190,9 @@ function checkWinnerB() {
         case (column3 === 3):
         case (diag1 === 3):
         case (diag2 === 3):
-            document.querySelector('#x-win-turn').innerText = 'X Wins!'
-            document.querySelector('#o-win-turn').innerText = 'O Loses'
+            document.querySelector('#x-win-turn').innerText = 'X Wins!';
+            document.querySelector('#o-win-turn').innerText = 'O Loses';
+            gameWon = true;
             // Unnecessary until firstMoveMethod is implemented
             // sessionStorage.setItem('loser',document.querySelector('#o-player-name').innerText);
             break;
@@ -203,38 +207,45 @@ function checkWinnerB() {
 // used in for loop below for event listener
 const squares = document.querySelectorAll('#game-grid > div');
 
+
 // - loop over the squares node list
 // - add click event listener to each square
 // - fire clickStow() per squares[div] clicked
 for (let i=0; i <= squares.length - 1; i++) {
     squares[i].addEventListener('click', function() {
-        clickStow(this);
-        
-// - switch currentPlayer 0 to 1 or 1 to 0 && exchange whos turn indicator on page 
-        if (currentPlayer === 0) {
-            currentPlayer = 1;
-            document.querySelector('#o-win-turn').innerText = turnToken[0];
-            document.querySelector('#x-win-turn').innerText = turnToken[1];
-        } else {
-            currentPlayer = 0;
-            document.querySelector('#o-win-turn').innerText = turnToken[1];
-            document.querySelector('#x-win-turn').innerText = turnToken[0];
+        if (gameWon === true) {
+            return;
         }
 
-        // give next player's mySideToken to playToken
-        playToken = players[currentPlayer].mySideToken;
-        
-        
-        playCount ++;
-        checkWinnerB();
+        clickStow(this);
 
-        // play counter doesn't need to be shown unless game is altered to an open ended type
-        // document.querySelector('#turn-counter').innerText = `Number of Moves is ${playCount}`;
-        // increase and print play counter and check for winners or draw
-    }, 
-   // line 182 event listener can only go once per square per game
+        // - switch currentPlayer 0 to 1 or 1 to 0 && exchange whos turn indicator on page 
+            if (currentPlayer === 0) {
+                currentPlayer = 1;
+                document.querySelector('#o-win-turn').innerText = turnToken[0];
+                document.querySelector('#x-win-turn').innerText = turnToken[1];
+            } else {
+                currentPlayer = 0;
+                document.querySelector('#o-win-turn').innerText = turnToken[1];
+                document.querySelector('#x-win-turn').innerText = turnToken[0];
+            }
+        
+            // give next player's mySideToken to playToken
+            playToken = players[currentPlayer].mySideToken;
+            
+            
+            playCount ++;
+            checkWinnerB();
+        
+            // play counter doesn't need to be shown unless game is altered to an open ended type
+            // document.querySelector('#turn-counter').innerText = `Number of Moves is ${playCount}`;
+            // increase and print play counter and check for winners or draw
+        }, 
+// line 182 event listener can only go once per square per game
     { once: true });
 }
+
+
 
 
 
