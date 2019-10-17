@@ -1,3 +1,4 @@
+// get & show player names as set on game setup page
 document.querySelector("#x-player-name").innerText = sessionStorage.getItem("xPlayerName");
 document.querySelector("#o-player-name").innerText = sessionStorage.getItem("oPlayerName");
 
@@ -20,14 +21,23 @@ function gA(y,z) {
     return gameArray[y][z];
 }
 
+// Need to handle currentPlayer to use random or last loser 1st player assignment
+//
+//
 let currentPlayer = 1;
 
 let players = [
 {
     mySideToken: ['x',1],
+    score: 0,
+    lostLastGame: false,
+    myMove: true
 },
 {
     mySideToken: ['o',10],
+    score: 0,
+    lostLastGame: false,
+    myMove: false
 }
 ]
 
@@ -115,6 +125,8 @@ let diag2 = 0;
 
 let playCount = 0;
 
+
+
 // check each win condition and for draw
 // prints win/draw messages to page
 function checkWinnerB() {
@@ -201,6 +213,36 @@ for (let i=0; i <= squares.length - 1; i++) {
     { once: true });
 }
 
+function resetBoard() {
+// removed resetting rowx columnx and diagx vars
+// rowx columnx and diagx vars are reset before needed in main script body
+
+    playCount = 0;
+
+    // needs to be handled and with adding score keeper to adjust first player
+    // per random or last loser method
+    currentPlayer = 1;
+
+    playToken = players[currentPlayer].mySideToken;
+
+    gameArray = [
+        [0,0,0],
+        [0,0,0],
+        [0,0,0]
+    ];
+}
+// playToken has to be set after players; don't think the rest are sensitive to order
+// create a reset button to call resetAll() also
+
+// call resetBoard();
+document.querySelector('#reset-board-button').addEventListener('click', function() {
+    resetBoard();
+    location.reload();
+});
+
+
+
+
 // set all variables and session storage to initial values
 // called by #reset-button event listener below
 function resetAll() {
@@ -209,27 +251,27 @@ function resetAll() {
     sessionStorage.setItem("xPlayerToken", "X");
     sessionStorage.setItem("oPlayerToken", "O");
  
-    row1 = 0;
-    row2 = 0;
-    row3 = 0;
-    column1 = 0;
-    column2 = 0;
-    column3 = 0;
-    diag1 = 0;
-    diag2 = 0;
+// removed resetting rowx columnx and diagx vars
+// rowx columnx and diagx vars are reset before needed in main script body
 
     playCount = 0;
 
     currentPlayer = 1;
 
-    players = [
-    {
-        mySideToken: ['x',1],
-    },
-    {
-        mySideToken: ['o',10],
-    }
-    ]
+    let players = [
+        {
+            mySideToken: ['x',1],
+            score: 0,
+            lostLastGame: false,
+            myMove: 1
+        },
+        {
+            mySideToken: ['o',10],
+            score: 0,
+            lostLastGame: false,
+            myMove: 0
+        }
+        ]
 
     playToken = players[currentPlayer].mySideToken;
 
