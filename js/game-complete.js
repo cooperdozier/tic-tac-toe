@@ -43,7 +43,7 @@ let players = [
 }
 ]
 
-// set game tokens chosen by users
+// set game tokens chosen by users if item not empty
 if (sessionStorage.getItem("xPlayerName")) {
 players[0].mySideToken[0] = sessionStorage.getItem("xPlayerToken");
 }
