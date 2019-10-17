@@ -1,3 +1,20 @@
+// holds inner text for turn indicator used in 
+const turnToken = ['Your Turn','Not Your Turn'];
+// used in for loop below squares[] event listener
+
+// Need to handle currentPlayer to use random or last loser 1st player assignment
+//
+//
+let currentPlayer = Math.floor(Math.random() * 2)
+
+if (currentPlayer === 0) {
+    document.querySelector('#o-win-turn').innerText = turnToken[1];
+    document.querySelector('#x-win-turn').innerText = turnToken[0];
+} else {
+    document.querySelector('#x-win-turn').innerText = turnToken[1];
+    document.querySelector('#o-win-turn').innerText = turnToken[0];
+}
+
 // if sessionStorage item is not empty, get & show player names as set on game setup page
 if (sessionStorage.getItem('xPlayerName')) {
     document.querySelector("#x-player-name").innerText = sessionStorage.getItem("xPlayerName");
@@ -24,11 +41,6 @@ let gameArray = [
 function gA(y,z) {
     return gameArray[y][z];
 }
-
-// Need to handle currentPlayer to use random or last loser 1st player assignment
-//
-//
-let currentPlayer = Math.floor(Math.random() * 2)
 
 // not refactoring
 // other properties would be needed if later adding those features
@@ -188,12 +200,6 @@ function checkWinnerB() {
 
 }
 
-// holds inner text for turn indicator used in 
-const turnToken = ['Your Turn','Not Your Turn'];
-// used in for loop below squares[] event listener
-
-
-
 // used in for loop below for event listener
 const squares = document.querySelectorAll('#game-grid > div');
 
@@ -208,11 +214,11 @@ for (let i=0; i <= squares.length - 1; i++) {
         if (currentPlayer === 0) {
             currentPlayer = 1;
             document.querySelector('#o-win-turn').innerText = turnToken[0];
-            document.querySelector('#x-win-turn').innerText = turnToken[1]
+            document.querySelector('#x-win-turn').innerText = turnToken[1];
         } else {
             currentPlayer = 0;
             document.querySelector('#o-win-turn').innerText = turnToken[1];
-            document.querySelector('#x-win-turn').innerText = turnToken[0]
+            document.querySelector('#x-win-turn').innerText = turnToken[0];
         }
 
         // give next player's mySideToken to playToken
@@ -241,7 +247,7 @@ function resetBoard() {
     // needs to be handled and with adding score keeper to adjust first player
     // per random or last loser method
     // currentPlayer = 1;
-    //currentPlayer = Math.floor(Math.random() * 2)
+    currentPlayer = Math.floor(Math.random() * 2)
 
     playToken = players[currentPlayer].mySideToken;
 
