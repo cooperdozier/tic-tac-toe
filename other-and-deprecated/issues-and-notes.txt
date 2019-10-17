@@ -1,0 +1,10 @@
+Screen overflow on my cellphone
+Does not work on duckduckgo mobile browser unless
+names and tokens are set to other than default values
+    - clicked squares go blank, player names blank
+
+You can keep playing unplayed squares after there's a winner
+but this is not in itself a problem
+    - But if X wins it is possible to reverse the winner message
+    if O gets three in a row after X wins
+    - If O wins the winner message cannot be reversed

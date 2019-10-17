@@ -4,8 +4,6 @@ let xPlayerToken = "X"
 let oPlayerToken = "O"
 
 let firstMoveMethod = "random";
-let lastLoser = "testLastLoserX";
-let  firstMove = "xPlayerName";
 
 // listen for submit button ( <input type="submit"> )
 // get form data

@@ -138,6 +138,7 @@ function checkWinnerB() {
         case (diag2 === 30):
             document.querySelector('#o-win-turn').innerText = 'O Wins!'
             document.querySelector('#x-win-turn').innerText = 'X Loses'
+            sessionStorage.setItem('loser',document.querySelector("#x-player-name").innerText);
             console.log('winner is o');
             break;
         case (row1 === 3):
@@ -150,6 +151,7 @@ function checkWinnerB() {
         case (diag2 === 3):
             document.querySelector('#x-win-turn').innerText = 'X Wins!'
             document.querySelector('#o-win-turn').innerText = 'O Loses'
+            sessionStorage.setItem('loser',document.querySelector('#o-player-name').innerText);
             console.log('winner is x');
             break;
         case (playCount === 9):
