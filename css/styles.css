@@ -13,7 +13,9 @@ header {
     justify-content: space-around;
 }
 
-
+/* did not design mobile first and there are issues with mobile & narrow
+window display. probably complicated to fix without starting over. 
+it's thurssday afternoon, so I'm not going to fix it */
 
 .main-grid {
     display: grid;
@@ -48,6 +50,7 @@ h1,nav,div,h2,a,p,label,input,span,h3,button,figure {
     background-color: rgba(200,215,244,0.3);
     border: 3px solid rgba(60,30,50,0.7);
     border-radius: 7px;
+    display: inline-block;
 }
 
 figure > img {
@@ -103,11 +106,11 @@ a:hover {
 
 .game-grid > div {
     cursor: crosshair;
-    width: 110px;
-    height: 110px;
+    width: 4em;
+    height: 4em;
     font-size: 1.5em;
     text-align: center;
-    line-height: 110px;
+    line-height: 4em;
 }
 
 .turn-win-indicator,#turn-counter,a {
@@ -124,20 +127,20 @@ h2,button {
 }
 
 
-/* comprehensive empty selectors: 
+/* (no longer) comprehensive empty selectors: 
 
-ids:
+::: ids :::
 #x-player-name
 #o-player-name
 #top-right
 #top-left
 
-classes:
+::: classes :::
 .main-grid
 .game-grid
 .turn-win-indicator
 
-tags:
+::: tags :::
 header 
 main 
 footer 
@@ -152,7 +155,7 @@ img
 form 
 input
 
-game ids:
+::: game ids :::
 #a1 #a2 #a3
 #b1 #b2 #b3
 #c1 #c2 #c3

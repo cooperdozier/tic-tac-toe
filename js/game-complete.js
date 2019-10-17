@@ -28,18 +28,20 @@ function gA(y,z) {
 // Need to handle currentPlayer to use random or last loser 1st player assignment
 //
 //
-let currentPlayer = 1;
+let currentPlayer = Math.floor(Math.random() * 2)
 
+// not refactoring
+// other properties would be needed if later adding those features
 let players = [
 {
     mySideToken: ['X',1],
-    score: 0,
-    lostLastGame: false,
+    // score: 0,
+    // lostLastGame: false,
 },
 {
     mySideToken: ['O',10],
-    score: 0,
-    lostLastGame: false,
+    // score: 0,
+    // lostLastGame: false,
 }
 ]
 
@@ -61,8 +63,8 @@ function clickBox(xVal,yVal,token) {
 
 // A play by X sets a 1 to the array, and separately an X to the page.
 // A play by O sets a 10 to gameArray, and separately an O to the page.
-
 // calls clickBox() on gameArray index that corresponds to divId
+// called by event listener on element of squares[] below
 function clickStow(divId) {
     let chosenIdLiteral = divId.getAttribute('id');
     let chosenNode = document.querySelector(`#${chosenIdLiteral}`);
@@ -109,17 +111,18 @@ function clickStow(divId) {
 }
 
 
+// these have become floating commnents
 
 // if x is played then assign playToken 1
 // if 0 is played then assign playToken 10
 // playCount ++
 
-
-
 // if any of these are 3 or 30 then game over
 // 3 = x wins ::: 30 = o wins
 // if playCount = 9 then draw
 
+// initialize win condition vars
+// used in checkWinnerB() to sum lines
 let row1 = 0;
 let row2 = 0;
 let row3 = 0;
@@ -129,6 +132,11 @@ let column3 = 0;
 let diag1 = 0;
 let diag2 = 0;
 
+
+// initialize move counter
+// needed to determine draw
+// does not really need to be displayed to the page unless
+// game is changed, but presently is
 let playCount = 0;
 
 
@@ -173,7 +181,6 @@ function checkWinnerB() {
             // sessionStorage.setItem('loser',document.querySelector('#o-player-name').innerText);
             break;
         case (playCount === 9):
-            console.log('draw');
             document.querySelector('#x-win-turn').innerText = 'Draw. There are no winners here.'
             document.querySelector('#o-win-turn').innerText = 'Draw. There are no winners here.'
             break;
@@ -183,14 +190,16 @@ function checkWinnerB() {
 
 // holds inner text for turn indicator used in 
 const turnToken = ['Your Turn','Not Your Turn'];
+// used in for loop below squares[] event listener
 
 
 
+// used in for loop below for event listener
 const squares = document.querySelectorAll('#game-grid > div');
+
 // - loop over the squares node list
 // - add click event listener to each square
 // - fire clickStow() per squares[div] clicked
-// - 
 for (let i=0; i <= squares.length - 1; i++) {
     squares[i].addEventListener('click', function() {
         clickStow(this);
@@ -212,12 +221,16 @@ for (let i=0; i <= squares.length - 1; i++) {
         
         playCount ++;
         checkWinnerB();
-        document.querySelector('#turn-counter').innerText = `Number of Moves is ${playCount}`;
+
+        // play counter doesn't need to be shown unless game is altered to an open ended type
+        // document.querySelector('#turn-counter').innerText = `Number of Moves is ${playCount}`;
         // increase and print play counter and check for winners or draw
     }, 
    // line 182 event listener can only go once per square per game
     { once: true });
 }
+
+
 
 function resetBoard() {
 // removed resetting rowx columnx and diagx vars
@@ -227,7 +240,8 @@ function resetBoard() {
 
     // needs to be handled and with adding score keeper to adjust first player
     // per random or last loser method
-    currentPlayer = 1;
+    // currentPlayer = 1;
+    //currentPlayer = Math.floor(Math.random() * 2)
 
     playToken = players[currentPlayer].mySideToken;
 
@@ -262,18 +276,18 @@ function resetAll() {
 
     playCount = 0;
 
-    currentPlayer = 1;
+    currentPlayer = Math.floor(Math.random() * 2)
 
     let players = [
         {
             mySideToken: ['x',1],
-            score: 0,
-            lostLastGame: false,
+            // score: 0,
+            // lostLastGame: false,
         },
         {
             mySideToken: ['o',10],
-            score: 0,
-            lostLastGame: false,
+            // score: 0,
+            // lostLastGame: false,
         }
         ]
 
