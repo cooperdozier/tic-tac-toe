@@ -3,7 +3,8 @@ let oPlayerName = "Player O";
 let xPlayerToken = "X"
 let oPlayerToken = "O"
 
-let firstMoveMethod = "random";
+// uncomment if implementing the firstMoveMethod & score features
+// let firstMoveMethod = "random";
 
 // listen for submit button ( <input type="submit"> )
 // get form data

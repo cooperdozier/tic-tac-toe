@@ -1,13 +1,8 @@
-// set player names to defaults if sessionStorage is empty 
-//get & show player names as set on game setup page
-if (!(sessionStorage.getItem("xPlayerName"))) {
-    document.querySelector("#x-player-name").innerText = 'Player X'; 
-} else {
+// if sessionStorage item is not empty, get & show player names as set on game setup page
+if (sessionStorage.getItem('xPlayerName')) {
     document.querySelector("#x-player-name").innerText = sessionStorage.getItem("xPlayerName");
 }
-if (!sessionStorage.getItem("oPlayerName")) {
-    document.querySelector("#o-player-name").innerText = 'Player O';
-} else {
+if (sessionStorage.getItem('oPlayerName')) {
     document.querySelector("#o-player-name").innerText = sessionStorage.getItem("oPlayerName");
 }
 
@@ -40,13 +35,11 @@ let players = [
     mySideToken: ['X',1],
     score: 0,
     lostLastGame: false,
-    myMove: true
 },
 {
     mySideToken: ['O',10],
     score: 0,
     lostLastGame: false,
-    myMove: false
 }
 ]
 
@@ -163,8 +156,8 @@ function checkWinnerB() {
         case (diag2 === 30):
             document.querySelector('#o-win-turn').innerText = 'O Wins!'
             document.querySelector('#x-win-turn').innerText = 'X Loses'
-            sessionStorage.setItem('loser',document.querySelector("#x-player-name").innerText);
-            console.log('winner is o');
+            // Unnecessary until firstMoveMethod is implemented
+            // sessionStorage.setItem('loser',document.querySelector("#x-player-name").innerText);
             break;
         case (row1 === 3):
         case (row2 === 3):
@@ -176,8 +169,8 @@ function checkWinnerB() {
         case (diag2 === 3):
             document.querySelector('#x-win-turn').innerText = 'X Wins!'
             document.querySelector('#o-win-turn').innerText = 'O Loses'
-            sessionStorage.setItem('loser',document.querySelector('#o-player-name').innerText);
-            console.log('winner is x');
+            // Unnecessary until firstMoveMethod is implemented
+            // sessionStorage.setItem('loser',document.querySelector('#o-player-name').innerText);
             break;
         case (playCount === 9):
             console.log('draw');
@@ -276,13 +269,11 @@ function resetAll() {
             mySideToken: ['x',1],
             score: 0,
             lostLastGame: false,
-            myMove: 1
         },
         {
             mySideToken: ['o',10],
             score: 0,
             lostLastGame: false,
-            myMove: 0
         }
         ]
 
@@ -298,15 +289,9 @@ function resetAll() {
 // create a reset button to call resetAll() also
 
 // No errors with resetAll()
-// resetAll();
+// call resetAll();
 document.querySelector('#reset-button').addEventListener('click', function() {
     resetAll();
     location.reload();
 });
-
-// call resetAll() at the beginning to set all variables
-// does not work calling at the beginning
-// does not work calling at beginning minus resetting sessionStorage either
-// can't reset and get the data from setup
-// reset on button press only
 
