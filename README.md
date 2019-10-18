@@ -25,12 +25,6 @@ Also, the game was not designed mobile-first and doesn't look so good in a cellp
 
 In addition, it is not fully responsive on a laptop. I think this is due to the image and the game board having defined dimensions. A quick check shows that changing the image on index.html to 25% high instead of 370px completely breaks the page.
 
-## Wireframes
-
-![hand drawn landing page and game page wireframe](images/wireframes-1.jpg)
-
-![hand drawn wireframe of setup page in the bottom half. in the top half, proposed and rejected features](images/wireframes-2.jpg)
-
 ## User Stories
 - As a player, I want to be able to set a personalized name to my games so that I can express myself.
 - As a player, I want to be able to set a personalized token for my games so that I can express myself.
@@ -38,3 +32,8 @@ In addition, it is not fully responsive on a laptop. I think this is due to the 
 - As a player I want to play and replay the game easily so that I can discover for myself what strategies are or are not effective. (And if the second mover can ever win against a skilled first player.)
 - As a player, I want to read the instructions so that I know how to play and what I might miss.
 
+## Wireframes
+
+![hand drawn landing page and game page wireframe](images/wireframes-1.jpg)
+
+![hand drawn wireframe of setup page in the bottom half. in the top half, proposed and rejected features](images/wireframes-2.jpg)
