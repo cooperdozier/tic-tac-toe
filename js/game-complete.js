@@ -151,6 +151,8 @@ let diag2 = 0;
 // game is changed, but presently is
 let playCount = 0;
 
+// set to true when game is won
+// checked at the top of loop of event listeners to stop further plays
 let gameWon = false;
 
 
@@ -213,6 +215,9 @@ const squares = document.querySelectorAll('#game-grid > div');
 // - fire clickStow() per squares[div] clicked
 for (let i=0; i <= squares.length - 1; i++) {
     squares[i].addEventListener('click', function() {
+ 
+        // set to true by checkWinnerB() to stop this loop when someone's won the game
+        // stops plays after game won
         if (gameWon === true) {
             return;
         }
@@ -267,6 +272,8 @@ function resetBoard() {
         [0,0,0],
         [0,0,0]
     ];
+
+    gameWon = false;
 }
 // playToken has to be set after players; don't think the rest are sensitive to order
 // create a reset button to call resetAll() also
@@ -315,6 +322,8 @@ function resetAll() {
         [0,0,0],
         [0,0,0]
     ];
+
+    gameWon = false;
 }
 // playToken has to be set after players; don't think the rest are sensitive to order
 // create a reset button to call resetAll() also
