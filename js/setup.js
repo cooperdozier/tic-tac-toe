@@ -3,33 +3,30 @@ let oPlayerName = "Player O";
 let xPlayerToken = "X"
 let oPlayerToken = "O"
 
-// uncomment if implementing the firstMoveMethod & score features
-// let firstMoveMethod = "random";
+// store form element dom node as formHandle
+const formHandle = document.getElementById('game-setup');
 
-// listen for submit button ( <input type="submit"> )
-// get form data
-
-const form = document.getElementById('game-setup');
 // DOMElement.addEventListener
-form.addEventListener('submit', function(e) {
+// listen for submit button and get form data
+formHandle.addEventListener('submit', function(e) {
     e.preventDefault();
     const xName = document.getElementById('x-player');
     const oName = document.getElementById('o-player');
     const xToken = document.getElementById('x-token');
     const oToken = document.getElementById('o-token');
 
+    // get only stuff user put in w/o html
     xPlayerName = xName.value;
     oPlayerName = oName.value;
     xPlayerToken = xToken.value;
     oPlayerToken = oToken.value;
-    // get only stuff user put in w/o html
 
-    // check is there are valid entries
+    // check is there are non-empty entries
     if (!xName || !oName || !xToken || !oToken) {
         return;
     }
-    // set player names
-    // set player tokens
+
+    // set player names and tokens
     sessionStorage.setItem("xPlayerName", xPlayerName);
     sessionStorage.setItem("oPlayerName", oPlayerName);
     sessionStorage.setItem("xPlayerToken", xPlayerToken);

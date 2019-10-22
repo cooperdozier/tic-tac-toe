@@ -2,11 +2,10 @@
 const turnToken = ['Your Turn','Not Your Turn'];
 // used in for loop below squares[] event listener
 
-// Need to handle currentPlayer to use random or last loser 1st player assignment
-//
-//
+// Player X if currentPlayer is 0, Player O otherwise
 let currentPlayer = Math.floor(Math.random() * 2)
 
+// set whos' turn on screen for first turn
 if (currentPlayer === 0) {
     document.querySelector('#o-win-turn').innerText = turnToken[1];
     document.querySelector('#x-win-turn').innerText = turnToken[0];
@@ -23,13 +22,11 @@ if (sessionStorage.getItem('oPlayerName')) {
     document.querySelector("#o-player-name").innerText = sessionStorage.getItem("oPlayerName");
 }
 
-// gameArray ::: board state
-// separate from page state
-// X adds 1 to gameArray. O adds 10 to gameArray.
+// gameArray ::: board state separate from page state
+// Player X adds 1 to gameArray. Player O adds 10 to gameArray.
 // A sum of 3 or 30 across, down or diagonal is a win
-//      evaluated in checkWinnerB() below as gA(y,z) shorthand
+//      evaluated in checkWinner() below as gA(y,z) shorthand
 //      used by clickBox() on line 44-46
-
 let gameArray = [
     [0,0,0],
     [0,0,0],
@@ -37,36 +34,27 @@ let gameArray = [
 ];
 
 // shorthand function to read gameArray. y is column, z is row.
-//      used by checkWinnerB() on lines 122-164
+//      used by checkWinner() on lines 122-164
 function gA(y,z) {
     return gameArray[y][z];
 }
 
-// not refactoring
-// other properties would be needed if later adding those features
-let players = [
-{
-    mySideToken: ['X',1],
-    // score: 0,
-    // lostLastGame: false,
-},
-{
-    mySideToken: ['O',10],
-    // score: 0,
-    // lostLastGame: false,
-}
-]
+// used for setting values to gameArray and to on-screen boxes
+// first positions (currently 'X' and 'O') are used for holding user chosen tokens
+let players = [['X',1],['O',10]];
 
 // set game tokens chosen by users if item not empty
 if (sessionStorage.getItem("xPlayerName")) {
-players[0].mySideToken[0] = sessionStorage.getItem("xPlayerToken");
+players[0][0] = sessionStorage.getItem("xPlayerToken");
 }
 if (sessionStorage.getItem("oPlayerToken")) {
-players[1].mySideToken[0] = sessionStorage.getItem("oPlayerToken");
+players[1][0] = sessionStorage.getItem("oPlayerToken");
 }
 
+
 // playToken ::: what gets put in gameArray and game board on screen 
-let playToken = players[currentPlayer].mySideToken;
+// needs to be set AFTER players[]
+let playToken = players[currentPlayer];
 
 // takes input from clickStow() and sets token to game array
 function clickBox(xVal,yVal,token) {
@@ -123,18 +111,8 @@ function clickStow(divId) {
 }
 
 
-// these have become floating commnents
-
-// if x is played then assign playToken 1
-// if 0 is played then assign playToken 10
-// playCount ++
-
-// if any of these are 3 or 30 then game over
-// 3 = x wins ::: 30 = o wins
-// if playCount = 9 then draw
-
 // initialize win condition vars
-// used in checkWinnerB() to sum lines
+// used in checkWinner() to sum lines
 let row1 = 0;
 let row2 = 0;
 let row3 = 0;
@@ -143,7 +121,6 @@ let column2 = 0;
 let column3 = 0;
 let diag1 = 0;
 let diag2 = 0;
-
 
 // initialize move counter
 // needed to determine draw
@@ -155,11 +132,9 @@ let playCount = 0;
 // checked at the top of loop of event listeners to stop further plays
 let gameWon = false;
 
-
-
 // check each win condition and for draw
 // prints win/draw messages to page
-function checkWinnerB() {
+function checkWinner() {
     row1 = gA(0,0) + gA(0,1) + gA(0,2);
     row2 = gA(1,0) + gA(1,1) + gA(1,2);
     row3 = gA(2,0) + gA(2,1) + gA(2,2);
@@ -181,8 +156,6 @@ function checkWinnerB() {
             document.querySelector('#o-win-turn').innerText = 'O Wins!';
             document.querySelector('#x-win-turn').innerText = 'X Loses';
             gameWon = true;
-            // Unnecessary until firstMoveMethod is implemented
-            // sessionStorage.setItem('loser',document.querySelector("#x-player-name").innerText);
             break;
         case (row1 === 3):
         case (row2 === 3):
@@ -195,8 +168,6 @@ function checkWinnerB() {
             document.querySelector('#x-win-turn').innerText = 'X Wins!';
             document.querySelector('#o-win-turn').innerText = 'O Loses';
             gameWon = true;
-            // Unnecessary until firstMoveMethod is implemented
-            // sessionStorage.setItem('loser',document.querySelector('#o-player-name').innerText);
             break;
         case (playCount === 9):
             document.querySelector('#x-win-turn').innerText = 'Draw. There are no winners here.'
@@ -209,19 +180,20 @@ function checkWinnerB() {
 // used in for loop below for event listener
 const squares = document.querySelectorAll('#game-grid > div');
 
+// loop over squares nodeList
+squares.forEach(function(i) { 
 
-// - loop over the squares node list
-// - add click event listener to each square
-// - fire clickStow() per squares[div] clicked
-for (let i=0; i <= squares.length - 1; i++) {
-    squares[i].addEventListener('click', function() {
+    // - add click event listener to each square
+    // fires after every move
+    i.addEventListener('click', function() {
  
-        // set to true by checkWinnerB() to stop this loop when someone's won the game
+        // set to true by checkWinner() to stop this loop when someone's won the game
         // stops plays after game won
         if (gameWon === true) {
             return;
         }
 
+        // - fire clickStow() per squares[div] clicked
         clickStow(this);
 
         // - switch currentPlayer 0 to 1 or 1 to 0 && exchange whos turn indicator on page 
@@ -236,102 +208,55 @@ for (let i=0; i <= squares.length - 1; i++) {
             }
         
             // give next player's mySideToken to playToken
-            playToken = players[currentPlayer].mySideToken;
+            playToken = players[currentPlayer];
             
-            
+            // increase counter used for announcing draw games
             playCount ++;
-            checkWinnerB();
-        
-            // play counter doesn't need to be shown unless game is altered to an open ended type
-            // document.querySelector('#turn-counter').innerText = `Number of Moves is ${playCount}`;
-            // increase and print play counter and check for winners or draw
+
+            // call checkWinner() after every move
+            checkWinner();
         }, 
 // line 182 event listener can only go once per square per game
     { once: true });
-}
+    // end squares eventListener
+}); // end .forEach()
 
-
-
-
-
+// reset game but not Player Names or Tokens
+// used by resetAll() below
 function resetBoard() {
-// removed resetting rowx columnx and diagx vars
-// rowx columnx and diagx vars are reset before needed in main script body
-
     playCount = 0;
-
-    // needs to be handled and with adding score keeper to adjust first player
-    // per random or last loser method
-    // currentPlayer = 1;
     currentPlayer = Math.floor(Math.random() * 2)
-
-    playToken = players[currentPlayer].mySideToken;
-
+    playToken = players[currentPlayer];
+    // playToken has to be set after players; don't think the rest are sensitive to order
+    // players are set in resetAll() below
     gameArray = [
         [0,0,0],
         [0,0,0],
         [0,0,0]
     ];
-
     gameWon = false;
 }
-// playToken has to be set after players; don't think the rest are sensitive to order
-// create a reset button to call resetAll() also
 
-// call resetBoard();
+// call resetBoard() when 'Play Again' div is clicked
 document.querySelector('#reset-board-button').addEventListener('click', function() {
     resetBoard();
     location.reload();
 });
 
-
-
-
-// set all variables and session storage to initial values
+// set most variables and session storage to initial values
 // called by #reset-button event listener below
 function resetAll() {
     sessionStorage.setItem("xPlayerName", "Player X");
     sessionStorage.setItem("oPlayerName", "Player O");
     sessionStorage.setItem("xPlayerToken", "X");
     sessionStorage.setItem("oPlayerToken", "O");
- 
-// removed resetting rowx columnx and diagx vars
-// rowx columnx and diagx vars are reset before needed in main script body
-
-    playCount = 0;
-
-    currentPlayer = Math.floor(Math.random() * 2)
-
-    let players = [
-        {
-            mySideToken: ['x',1],
-            // score: 0,
-            // lostLastGame: false,
-        },
-        {
-            mySideToken: ['o',10],
-            // score: 0,
-            // lostLastGame: false,
-        }
-        ]
-
-    playToken = players[currentPlayer].mySideToken;
-
-    gameArray = [
-        [0,0,0],
-        [0,0,0],
-        [0,0,0]
-    ];
-
-    gameWon = false;
+    players = [['X',1],['O',10]]
 }
-// playToken has to be set after players; don't think the rest are sensitive to order
-// create a reset button to call resetAll() also
 
-// No errors with resetAll()
-// call resetAll();
+// call resetAll() on click 'Reset' div
 document.querySelector('#reset-button').addEventListener('click', function() {
     resetAll();
+    // resetBoard() must be after players because playToken needs to be set after players
+    resetBoard();
     location.reload();
 });
-

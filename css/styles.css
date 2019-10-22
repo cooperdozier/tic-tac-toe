@@ -44,7 +44,7 @@ it's thurssday afternoon, so I'm not going to fix it */
     font-family: 'Audiowide', cursive;
 }
 
-h1,nav,div,h2,a,p,label,input,span,h3,button,figure {
+h1,nav,div,a,p,label,input,span,h3,button,figure {
     padding: 5px;
     margin: 5px;
     background-color: rgba(200,215,244,0.3);
