@@ -44,7 +44,7 @@ function gA(y,z) {
 let players = [['X',1],['O',10]];
 
 // set game tokens chosen by users if item not empty
-if (sessionStorage.getItem("xPlayerName")) {
+if (sessionStorage.getItem("xPlayerToken")) {
 players[0][0] = sessionStorage.getItem("xPlayerToken");
 }
 if (sessionStorage.getItem("oPlayerToken")) {
@@ -64,7 +64,7 @@ function clickBox(xVal,yVal,token) {
 // A play by X sets a 1 to the array, and separately an X to the page.
 // A play by O sets a 10 to gameArray, and separately an O to the page.
 // calls clickBox() on gameArray index that corresponds to divId
-// called by event listener on element of squares[] below
+// called by event listener on element of squares[] below - line 197
 function clickStow(divId) {
     let chosenIdLiteral = divId.getAttribute('id');
     let chosenNode = document.querySelector(`#${chosenIdLiteral}`);
@@ -153,8 +153,8 @@ function checkWinner() {
         case (column3 === 30):
         case (diag1 === 30):
         case (diag2 === 30):
-            document.querySelector('#o-win-turn').innerText = 'O Wins!';
-            document.querySelector('#x-win-turn').innerText = 'X Loses';
+            document.querySelector('#o-win-turn').innerText = players[1][0] + ' Wins!';
+            document.querySelector('#x-win-turn').innerText = players[0][0] + ' Loses';
             gameWon = true;
             break;
         case (row1 === 3):
@@ -165,8 +165,8 @@ function checkWinner() {
         case (column3 === 3):
         case (diag1 === 3):
         case (diag2 === 3):
-            document.querySelector('#x-win-turn').innerText = 'X Wins!';
-            document.querySelector('#o-win-turn').innerText = 'O Loses';
+            document.querySelector('#x-win-turn').innerText = players[0][0] + ' Wins!';
+            document.querySelector('#o-win-turn').innerText = players[1][0] + ' Loses';
             gameWon = true;
             break;
         case (playCount === 9):
